@@ -1,0 +1,5 @@
+- Tech stack çıkar: Dosya içeriklerinden (requirements.txt, package.json, dockerfile) kullanılan teknolojileri (fastapi, react, python:3.10 gibi) listele.
+- Entity çıkar: Commit mesajlarından ve dosya adlarından potansiyel varlıkları (auth module, ml model loader) belirle.
+- Modül çıkar: Dosya yapısına ve içeriğine bakarak ana modülleri (backend, frontend, database) tahmin et.
+- Graph node & edge oluştur: Çıkarılan bilgileri kullanarak bir graph yapısı öner. Node'lar teknolojiler, varlıklar ve modüller olabilir. Edge'ler aralarındaki ilişkileri gösterir.
+- Graph type belirle: Oluşturulan graph'ın yapısına en uygun topoloji tipini (hub, star, tree, bus, graph) seç.

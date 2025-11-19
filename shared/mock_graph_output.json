@@ -1,0 +1,101 @@
+{
+  "graph_type": "hub",
+  "nodes": [
+    { 
+      "id": "example-app", "label": "Example App", "type": "module", "color": "#FF6B6B",
+      "details": {
+        "description": "The core application module, serving as the central hub for both frontend and backend services.",
+        "type": "Monorepo Root"
+      }
+    },
+    { 
+      "id": "fastapi", "label": "FastAPI", "type": "tech", "color": "#4ECDC4",
+      "details": {
+        "description": "A modern, fast (high-performance), web framework for building APIs with Python 3.7+ based on standard Python type hints.",
+        "version": "0.104.1",
+        "documentation": "https://fastapi.tiangolo.com/"
+      }
+    },
+    { 
+      "id": "pydantic", "label": "Pydantic", "type": "tech", "color": "#4ECDC4",
+      "details": {
+        "description": "Data validation and settings management using Python type annotations. Pydantic enforces type hints at runtime, and provides user-friendly errors when data is invalid.",
+        "used_for": "Data validation in API requests and responses."
+      }
+    },
+    { 
+      "id": "sqlalchemy", "label": "SQLAlchemy", "type": "tech", "color": "#4ECDC4",
+      "details": {
+        "description": "The Python SQL Toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL.",
+        "used_for": "Database communication (ORM)."
+      }
+    },
+    { 
+      "id": "react", "label": "React", "type": "tech", "color": "#45B7D1",
+      "details": {
+        "description": "A JavaScript library for building user interfaces. It lets you compose complex UIs from small and isolated pieces of code called 'components'.",
+        "version": "^18.0.0",
+        "documentation": "https://react.dev/"
+      }
+    },
+    { 
+      "id": "axios", "label": "Axios", "type": "tech", "color": "#45B7D1",
+      "details": {
+        "description": "Promise based HTTP client for the browser and node.js.",
+        "used_for": "Making API requests from the frontend to the backend."
+      }
+    },
+    { 
+      "id": "python", "label": "Python 3.10", "type": "tech", "color": "#4ECDC4",
+      "details": {
+        "description": "A high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation.",
+        "type": "Programming Language"
+      }
+    },
+    { 
+      "id": "auth_module", "label": "Auth Module", "type": "entity", "color": "#F9D423",
+      "details": {
+        "description": "Inferred from commit messages. Likely handles user authentication, login, and session management.",
+        "status": "Inferred"
+      }
+    },
+    { 
+      "id": "ml_model_loader", "label": "ML Model Loader", "type": "entity", "color": "#F9D423",
+      "details": {
+        "description": "Inferred from commit messages. This entity appears to be responsible for loading and serving machine learning models.",
+        "status": "Inferred"
+      }
+    },
+    { 
+      "id": "backend", "label": "Backend", "type": "module", "color": "#FF6B6B",
+      "details": {
+        "description": "The server-side application logic, handling API requests, business logic, and database interactions.",
+        "technologies": ["FastAPI", "Python"]
+      }
+    },
+    { 
+      "id": "frontend", "label": "Frontend", "type": "module", "color": "#FF6B6B",
+      "details": {
+        "description": "The client-side user interface, built with React. It communicates with the backend via API calls.",
+        "technologies": ["React", "Axios"]
+      }
+    }
+  ],
+  "edges": [
+    { "source": "example-app", "target": "backend" },
+    { "source": "example-app", "target": "frontend" },
+    { "source": "backend", "target": "fastapi" },
+    { "source": "backend", "target": "pydantic" },
+    { "source": "backend", "target": "sqlalchemy" },
+    { "source": "backend", "target": "python" },
+    { "source": "backend", "target": "auth_module" },
+    { "source": "backend", "target": "ml_model_loader" },
+    { "source": "frontend", "target": "react" },
+    { "source": "frontend", "target": "axios" }
+  ],
+  "metadata": {
+    "tech_stack": ["FastAPI", "Pydantic", "SQLAlchemy", "React", "Axios", "Python 3.10"],
+    "entities": ["Auth Module", "ML Model Loader"],
+    "inferred_architecture": "Client-Server (React Frontend + FastAPI Backend)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "repo_name": "example-app",
+  "languages": {
+    "Python": 13200,
+    "JavaScript": 3400
+  },
+  "files": {
+    "requirements.txt": "fastapi\npydantic\nsqlalchemy",
+    "package.json": {
+      "dependencies": {
+        "react": "^18",
+        "axios": "^1.0"
+      }
+    },
+    "dockerfile": "FROM python:3.10"
+  },
+  "topics": ["web", "api", "ai"],
+  "stars": 42,
+  "commits": [
+    {"message": "add auth module"},
+    {"message": "add ml model loader"}
+  ]
+}

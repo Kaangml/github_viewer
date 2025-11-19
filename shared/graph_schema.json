@@ -1,0 +1,47 @@
+{
+  "definitions": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "type": { "type": "string", "enum": ["tech", "entity", "module", "feature"] },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "label", "type"]
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "label": { "type": "string" }
+      },
+      "required": ["source", "target"]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "graph_type": {
+      "type": "string",
+      "enum": ["hub", "star", "tree", "bus", "graph"]
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    },
+    "metadata": {
+        "type": "object",
+        "properties": {
+            "tech_stack": { "type": "array", "items": { "type": "string" } },
+            "entities": { "type": "array", "items": { "type": "string" } },
+            "inferred_architecture": { "type": "string" }
+        }
+    }
+  },
+  "required": ["graph_type", "nodes", "edges", "metadata"]
+}
